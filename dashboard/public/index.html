@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini-Render</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◆</span> Mini-Render</div>
+  <div class="spacer"></div>
+  <button id="logout" class="btn ghost" type="button">Log out</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>New Deployment</h2>
+    <form id="deploy-form" autocomplete="off">
+      <div class="grid2">
+        <label>Service name
+          <input id="appName" required maxlength="39" pattern="[a-z0-9][a-z0-9\-]*" placeholder="my-api" spellcheck="false">
+        </label>
+        <label>Runtime
+          <select id="runtime">
+            <option value="node">Node.js</option>
+            <option value="python">Python</option>
+          </select>
+        </label>
+      </div>
+      <label>Start command <span class="muted">(optional — defaults to npm start / node server.js / python app.py)</span>
+        <input id="startCommand" placeholder="npm start" spellcheck="false">
+      </label>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="zip">Upload .zip</button>
+        <button type="button" class="tab" data-tab="git">Git URL</button>
+      </div>
+      <div id="tab-zip">
+        <div id="drop" class="drop" tabindex="0" role="button">
+          Drag &amp; drop a <b>.zip</b> here, or click to choose
+          <div id="fileName" class="muted"></div>
+        </div>
+        <input type="file" id="file" accept=".zip" hidden>
+      </div>
+      <div id="tab-git" hidden>
+        <input id="gitUrl" placeholder="https://github.com/user/repo.git" spellcheck="false">
+      </div>
+
+      <label>Environment variables
+        <textarea id="envVars" rows="5" placeholder="KEY=VALUE (one per line)" spellcheck="false"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn primary" id="deployBtn" type="submit">Deploy</button>
+        <span id="deployStatus" class="muted"></span>
+      </div>
+    </form>
+    <pre id="jobLog" class="log" hidden></pre>
+  </section>
+
+  <section>
+    <h2>Active Services</h2>
+    <div id="services" class="services"><p class="muted">Loading…</p></div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><strong id="modalTitle"></strong><button class="btn ghost" id="modalClose" type="button">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

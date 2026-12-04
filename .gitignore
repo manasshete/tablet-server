@@ -1,0 +1,13 @@
+# secrets and runtime state — never commit these
+.env
+.env.*
+!.env.example
+apps.json
+ecosystem/
+.initial-password
+*.pem
+*.key
+node_modules/
+logs/
+*.log
+.DS_Store
