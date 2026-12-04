@@ -70,7 +70,7 @@ Typing on a tablet is painful; do everything over SSH.
    pkg install -y openssh
    passwd            # optional, only if you want password login
    sshd              # listens on port 8022
-   whoami            # note the username, e.g. u0_a217
+   whoami            # note the username, e.g. u0_a123
    ```
 4. **Laptop:** create a key and authorize it:
    ```sh
